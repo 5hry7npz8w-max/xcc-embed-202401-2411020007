@@ -22,16 +22,25 @@ xcc-embed-202401-2411020007/
 ├── README.md                    # 仓库说明：姓名、班级、学号、实验总说明
 ├── .gitignore                   # 过滤 CubeMX 临时文件与编译中间产物
 ├── 0501_LedWater/               # 实验一：LED 流水灯
+│   ├── 效果图/
+│   └── 实验报告/实验一.pdf
 ├── 0602_MatrixKey/              # 实验二：矩阵按键扫描与键值显示
+│   ├── 效果图/
+│   └── 实验报告/实验二.pdf
 ├── 08-10_02_PWM_BreathingLED/   # 实验三：PWM 调光与按键控制呼吸灯
 │   ├── 实验三.ioc
 │   ├── Core/ Drivers/ Startup/
-│   └── MDK-ARM/Lab3.uvprojx
-└── 1103_UART_Mobile_Web/         # 实验四：串口上报与手机网页监测
-    ├── ClockMonitor.ioc
-    ├── Core/ Drivers/
-    ├── Tests/ Tools/ Evidence/
-    └── 上位机/server.py
+│   ├── MDK-ARM/Lab3.uvprojx
+│   ├── 效果图/
+│   └── 实验报告/实验三.pdf
+├── 1103_UART_Mobile_Web/         # 实验四：串口上报与手机网页监测
+│   ├── ClockMonitor.ioc
+│   ├── Core/ Drivers/
+│   ├── Tests/ Tools/ Evidence/
+│   ├── 上位机/server.py
+│   ├── 效果图/
+│   └── 实验报告/实验四.pdf
+└── 实验报告/                      # 四份实验报告合并版 Word
 ```
 
 前三个实验的文件夹内部结构一致：
@@ -80,13 +89,20 @@ xcc-embed-202401-2411020007/
   然后电脑访问 `http://127.0.0.1:8765/`，手机访问 `http://<电脑局域网IP>:8765/`。
 - **实验现象**：LCD 与网页同时显示真实温湿度；网页每秒刷新，历史最多 180 条，超过 7 s 无有效样本标记过期；校时以板端 `TIME,OK` 为成功依据。
 
-## 四、编译与烧录
+## 四、实验报告与效果图
+
+- 每个实验文件夹下均有：
+  - `效果图/`：实验现场照片，保留原始文件名；
+  - `实验报告/`：该实验单独的实验报告 PDF（含封面、正文和效果图）。
+- 仓库根目录 `实验报告/` 保存四份报告合并版 Word：`2411020007-郭大江-嵌入式系统实验报告.docx`。
+
+## 五、编译与烧录
 
 1. （可选）用 STM32CubeMX 打开对应 `.ioc` 查看或修改外设配置。
 2. 实验一至三用 Keil MDK-ARM 打开 `MDK-ARM/<工程名>.uvprojx`；实验四可用 STM32CubeIDE 导入 `1103_UART_Mobile_Web`，或按工程内 `build.py` 构建。
 3. `Build`（F7）编译工程，`Download`（F8）烧录到开发板。
 4. 编译产物（`Objects/`、`Listings/`、`*.axf`、`*.hex`、`*.map` 等）已被 `.gitignore` 过滤，不会提交到仓库，克隆后需在本地重新编译。
 
-## 五、备注
+## 六、备注
 
-实验报告、现象截图后续补充到各实验文件夹中。
+实验报告和现象截图已补充到各实验文件夹；后续如有修改，直接替换对应文件即可。
